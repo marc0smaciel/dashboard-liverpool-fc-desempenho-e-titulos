@@ -1,0 +1,33 @@
+-- ============================================================
+-- Medidas DAX — Dashboard Liverpool FC (Power BI)
+-- Tabelas esperadas: temporadas, titulos, titulos_por_decada,
+--                    artilheiros, mais_jogos
+-- ============================================================
+
+Troféus Principais =
+CALCULATE (
+    SUM ( titulos[quantidade] ),
+    titulos[categoria] <> "Supercopa nacional"
+)
+
+Total Honrarias =
+SUM ( titulos[quantidade] )
+
+Títulos de Liga =
+CALCULATE ( SUM ( titulos[quantidade] ), titulos[competicao] = "Campeonato Inglês (Liga)" )
+
+Total Pontos =
+SUM ( temporadas[pontos] )
+
+Saldo de Gols =
+SUM ( temporadas[gols_marcados] ) - SUM ( temporadas[gols_sofridos] )
+
+-- Aproveitamento: pontos conquistados / pontos possíveis (jogos x 3)
+Aproveitamento % =
+DIVIDE ( [Total Pontos], SUM ( temporadas[jogos] ) * 3 )
+
+Total Vitórias =
+SUM ( temporadas[vitorias] )
+
+Média de Gols por Jogo =
+DIVIDE ( SUM ( artilheiros[gols] ), SUM ( artilheiros[jogos] ) )
